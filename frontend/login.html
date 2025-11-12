@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriAssist - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <h1 class="text-success">
+                                <i class="fas fa-seedling"></i>
+                                AgriAssist
+                            </h1>
+                            <p class="text-muted">AI-Powered Agricultural Support</p>
+                        </div>
+                        
+                        <!-- Farmer Login Form -->
+                        <div id="farmerLogin">
+                            <h4 class="text-center mb-4">Farmer Login</h4>
+                            <form id="farmerLoginForm">
+                                <div class="mb-3">
+                                    <label for="farmerName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="farmerName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="farmerPhone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="farmerPhone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="farmerLocation" class="form-label">Location</label>
+                                    <input type="text" class="form-control" id="farmerLocation" placeholder="District, State">
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-success" id="farmerLoginBtn">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Login as Farmer
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Officer Login Form -->
+                        <div id="officerLogin" class="d-none">
+                            <h4 class="text-center mb-4">Officer Login</h4>
+                            <form id="officerLoginForm">
+                                <div class="mb-3">
+                                    <label for="officerName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="officerName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="officerCode" class="form-label">Verification Code</label>
+                                    <input type="password" class="form-control" id="officerCode" required>
+                                    <div class="form-text">Enter your official verification code</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="officerDepartment" class="form-label">Department</label>
+                                    <input type="text" class="form-control" id="officerDepartment" value="Agricultural Extension" readonly>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary" id="officerLoginBtn">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Login as Officer
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Toggle Button -->
+                        <div class="text-center mt-4">
+                            <button id="toggleLogin" class="btn btn-outline-secondary btn-sm">
+                                <span id="toggleText">Login as Officer</span>
+                                <i class="fas fa-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Demo Credentials -->
+                        <div class="alert alert-info mt-4">
+                            <h6 class="alert-heading">
+                                <i class="fas fa-info-circle me-2"></i>Demo Credentials
+                            </h6>
+                            <p class="mb-1"><strong>Farmer:</strong> Enter any name and phone number</p>
+                            <p class="mb-0"><strong>Officer:</strong> Use code <code>OFFICER123</code>, <code>AGRI2024</code>, or <code>SUPPORT567</code></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- API Configuration -->
+    <script src="api-config.js"></script>
+    
+    <!-- Auth System -->
+    <script src="auth.js"></script>
+    
+    <!-- Login Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle between farmer and officer login
+            const toggleBtn = document.getElementById('toggleLogin');
+            const farmerLogin = document.getElementById('farmerLogin');
+            const officerLogin = document.getElementById('officerLogin');
+            const toggleText = document.getElementById('toggleText');
+            
+            toggleBtn.addEventListener('click', function() {
+                if (farmerLogin.classList.contains('d-none')) {
+                    farmerLogin.classList.remove('d-none');
+                    officerLogin.classList.add('d-none');
+                    toggleText.textContent = 'Login as Officer';
+                } else {
+                    officerLogin.classList.remove('d-none');
+                    farmerLogin.classList.add('d-none');
+                    toggleText.textContent = 'Login as Farmer';
+                }
+            });
+            
+            // Farmer login form
+            document.getElementById('farmerLoginForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('farmerName').value.trim();
+                const phone = document.getElementById('farmerPhone').value.trim();
+                const location = document.getElementById('farmerLocation').value.trim();
+                
+                if (!name || !phone) {
+                    alert('Please enter your name and phone number');
+                    return;
+                }
+                
+                const btn = document.getElementById('farmerLoginBtn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Logging in...';
+                btn.disabled = true;
+                
+                try {
+                    // For demo purposes, we'll register the farmer
+                    await auth.registerFarmer(name, phone, location);
+                    window.location.href = 'index.html';
+                } catch (error) {
+                    console.error('Login error:', error);
+                    alert(error.message || 'Login failed');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            });
+            
+            // Officer login form
+            document.getElementById('officerLoginForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('officerName').value.trim();
+                const code = document.getElementById('officerCode').value.trim();
+                
+                if (!name || !code) {
+                    alert('Please enter your name and verification code');
+                    return;
+                }
+                
+                const btn = document.getElementById('officerLoginBtn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Logging in...';
+                btn.disabled = true;
+                
+                try {
+                    await auth.loginOfficer(name, code, 'Agricultural Extension');
+                    window.location.href = 'dashboard.html';
+                } catch (error) {
+                    console.error('Login error:', error);
+                    alert(error.message || 'Login failed');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

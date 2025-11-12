@@ -1,0 +1,17 @@
+Missing translation keys needed in ai-chatbot.js translate() function:
+
+1. disease_response
+2. fertilizer_response
+3. irrigation_response
+4. planting_response
+5. harvest_response
+6. soil_general
+7. soil_wheat
+8. soil_cotton
+9. soil_vegetable
+10. soil_sugarcane
+11. variety_response
+12. livestock_response
+13. thanks_response
+
+These need to be added after 'soil_rice' translation (line 669) and before the closing }; on line 670.

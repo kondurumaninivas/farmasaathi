@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FarmaSathi</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <script src="https://kit.fontawesome.com/a2d9f9f8c1.js" crossorigin="anonymous"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-container {
+            max-width: 900px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+        
+        .login-card {
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .login-body {
+            padding: 2rem;
+        }
+        
+        .farmer-section {
+            border-right: 1px solid #dee2e6;
+        }
+        
+        .role-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .farmer-section {
+                border-right: none;
+                border-bottom: 1px solid #dee2e6;
+                padding-bottom: 2rem;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container login-container">
+        <div class="card login-card">
+            <div class="login-header">
+                <h1 class="mb-2">🌱 FarmaSathi</h1>
+                <p class="mb-0">AI-Powered Agricultural Assistance Platform</p>
+            </div>
+            
+            <div class="login-body">
+                <div class="row g-0">
+                    <!-- Farmer Login -->
+                    <div class="col-md-6 farmer-section">
+                        <div class="p-4">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-user-circle role-icon text-success"></i>
+                                <h4>Farmer Portal</h4>
+                                <p class="text-muted">Get expert agricultural advice</p>
+                            </div>
+                            
+                            <form id="farmerLoginForm">
+                                <div class="mb-3">
+                                    <label for="farmerName" class="form-label">
+                                        <i class="fas fa-user me-2"></i>Full Name
+                                    </label>
+                                    <input type="text" class="form-control" id="farmerName" 
+                                           placeholder="Enter your name" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="farmerPhone" class="form-label">
+                                        <i class="fas fa-phone me-2"></i>Phone Number
+                                    </label>
+                                    <input type="tel" class="form-control" id="farmerPhone" 
+                                           placeholder="10-digit mobile number" 
+                                           pattern="[0-9]{10}" required>
+                                    <div class="form-text">Your contact number for updates</div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="farmerLocation" class="form-label">
+                                        <i class="fas fa-map-marker-alt me-2"></i>Location
+                                    </label>
+                                    <input type="text" class="form-control" id="farmerLocation" 
+                                           placeholder="Village, District, State">
+                                </div>
+                                
+                                <button type="submit" class="btn btn-success w-100 btn-lg">
+                                    <i class="fas fa-seedling me-2"></i>Continue as Farmer
+                                </button>
+                            </form>
+                            
+                            <div id="farmerMsg" class="mt-3"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Officer Login -->
+                    <div class="col-md-6">
+                        <div class="p-4">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-user-shield role-icon text-primary"></i>
+                                <h4>Officer Dashboard</h4>
+                                <p class="text-muted">Manage farmer queries</p>
+                            </div>
+                            
+                            <form id="officerLoginForm">
+                                <div class="mb-3">
+                                    <label for="officerName" class="form-label">
+                                        <i class="fas fa-user-tie me-2"></i>Full Name
+                                    </label>
+                                    <input type="text" class="form-control" id="officerName" 
+                                           placeholder="Dr. Full Name" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="officerDept" class="form-label">
+                                        <i class="fas fa-building me-2"></i>Department
+                                    </label>
+                                    <select class="form-select" id="officerDept" required>
+                                        <option value="">Select Department</option>
+                                        <option value="Agricultural Extension">Agricultural Extension</option>
+                                        <option value="Plant Pathology">Plant Pathology</option>
+                                        <option value="Soil Science">Soil Science</option>
+                                        <option value="Pest Management">Pest Management</option>
+                                        <option value="Horticulture">Horticulture</option>
+                                        <option value="Meteorology">Meteorology</option>
+                                        <option value="Market Analysis">Market Analysis</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="officerCode" class="form-label">
+                                        <i class="fas fa-key me-2"></i>Verification Code
+                                    </label>
+                                    <input type="password" class="form-control" id="officerCode" 
+                                           placeholder="Enter officer code" required>
+                                    <div class="form-text">
+                                        <small>Demo codes: OFFICER123, AGRI2024, SUPPORT567</small>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary w-100 btn-lg">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Login as Officer
+                                </button>
+                            </form>
+                            
+                            <div id="officerMsg" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4 pt-4 border-top">
+                    <small class="text-muted">
+                        By continuing, you agree to our Terms of Service and Privacy Policy
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- API Configuration -->
+    <script src="api-config.js"></script>
+    
+    <!-- Auth JS -->
+    <script src="auth.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const farmerForm = document.getElementById('farmerLoginForm');
+            const officerForm = document.getElementById('officerLoginForm');
+            const farmerMsg = document.getElementById('farmerMsg');
+            const officerMsg = document.getElementById('officerMsg');
+            
+            // Farmer Login
+            farmerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('farmerName').value.trim();
+                const phone = document.getElementById('farmerPhone').value.trim();
+                const location = document.getElementById('farmerLocation').value.trim();
+                
+                if (!phone || !/^\d{10}$/.test(phone)) {
+                    farmerMsg.innerHTML = '<div class="alert alert-danger">Please enter a valid 10-digit phone number</div>';
+                    return;
+                }
+                
+                try {
+                    const user = auth.registerFarmer(name, phone, location);
+                    
+                    farmerMsg.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i> Welcome, ${user.name}!
+                            <p class="mb-0 small">Redirecting to farmer portal...</p>
+                        </div>
+                    `;
+                    
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                    
+                } catch (error) {
+                    farmerMsg.innerHTML = `<div class="alert alert-danger">${error.message}</div>`;
+                }
+            });
+            
+            // Officer Login
+            officerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('officerName').value.trim();
+                const code = document.getElementById('officerCode').value.trim();
+                const dept = document.getElementById('officerDept').value;
+                
+                try {
+                    const user = auth.loginOfficer(name, code, dept);
+                    
+                    officerMsg.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i> Welcome, ${user.name}!
+                            <p class="mb-0 small">Accessing dashboard...</p>
+                        </div>
+                    `;
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                    
+                } catch (error) {
+                    officerMsg.innerHTML = `<div class="alert alert-danger">${error.message}</div>`;
+                }
+            });
+            
+            // Check if already logged in - removed auto-redirect
+            // Users can manually logout or re-login
+            const currentUser = auth?.getUser?.();
+            if (currentUser) {
+                console.log('User already logged in:', currentUser.name);
+                // Show message but don't auto-redirect
+                const msg = currentUser.role === 'farmer' ? farmerMsg : officerMsg;
+                if (msg) {
+                    msg.innerHTML = `
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> Already logged in as ${currentUser.name}
+                            <a href="${currentUser.role === 'farmer' ? 'index.html' : 'dashboard.html'}" class="btn btn-sm btn-primary ms-2">Go to Dashboard</a>
+                        </div>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

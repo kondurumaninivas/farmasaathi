@@ -1,0 +1,24 @@
+{
+  "name": "agriassist",
+  "version": "1.0.0",
+  "description": "AI-powered agricultural platform for farmers and officers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "agriculture",
+    "ai",
+    "farmers",
+    "officers"
+  ],
+  "author": "AgriAssist Team",
+  "license": "MIT"
+}
